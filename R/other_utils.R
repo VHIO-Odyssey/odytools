@@ -1259,10 +1259,11 @@ ody_get_query <- function(
 .cursor_statement_text <- function() {
   ctx <- rstudioapi::getSourceEditorContext()
   sel <- rstudioapi::primary_selection(ctx)
-  if (nzchar(sel[["text"]])) {
-    return(sel[["text"]])
+  txt <- gsub("\r", "", sel[["text"]], fixed = TRUE)
+  if (nzchar(txt)) {
+    return(txt)
   }
-  contents <- ctx[["contents"]]
+  contents <- gsub("\r", "", ctx[["contents"]], fixed = TRUE)
   line <- sel[["range"]][["start"]][[1]]
   ext <- tolower(tools::file_ext(ctx[["path"]]))
   if (ext %in% c("qmd", "rmd")) {

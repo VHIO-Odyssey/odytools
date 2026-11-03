@@ -71,7 +71,7 @@ Suggests:
     shinytitle,
     vroom,
     readxl,
-    pak,
+    remotes,
     blockrand,
     DBI,
     odbc

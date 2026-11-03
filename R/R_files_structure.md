@@ -128,7 +128,7 @@ Miscelaneous utilities.
 -   ody_options
 -   ody_proj_init [get_project_name, rlang, here, stringr, conflicted, git2r]
 -   save_lock [rlang, here, rstudioapi, renv] ADDIN
--   update_odytools [rstudioapi, pak] ADDIN
+-   update_odytools [rstudioapi, remotes] ADDIN
 -   compare_1_vs_others [tibble, dplyr]
 -   ody_compare_1_vs_others [compare_1_vs_others, dplyr, purrr]
 -   check_renvlock [here, git2r, lubridate, stringr, cli]

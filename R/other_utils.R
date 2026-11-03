@@ -277,7 +277,7 @@ save_lock <- function() {
 }
 
 update_odytools <- function() {
-  rlang::check_installed("pak")
+  rlang::check_installed("remotes")
 
   current_version <- as.character(packageVersion("odytools"))
 
@@ -306,9 +306,9 @@ update_odytools <- function() {
   )
 
   if (master_branch) {
-    pak::pkg_install("VHIO-Odyssey/odytools")
+    remotes::install_github("VHIO-Odyssey/odytools")
   } else {
-    pak::pkg_install("VHIO-Odyssey/odytools@dev")
+    remotes::install_github("VHIO-Odyssey/odytools@dev")
   }
 
   require("odytools")
@@ -1275,7 +1275,9 @@ ody_get_query <- function(
     }
     chunk_start <- max(before)
     chunk_end <- min(after)
-    if (!grepl("^\\s*```\\{r[ ,}]", contents[chunk_start], ignore.case = TRUE)) {
+    if (
+      !grepl("^\\s*```\\{r[ ,}]", contents[chunk_start], ignore.case = TRUE)
+    ) {
       return(contents[line])
     }
     if (chunk_end - chunk_start <= 1) {

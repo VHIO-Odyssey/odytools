@@ -2722,6 +2722,17 @@ ody_rc_spread <- function(rc_data = NULL, join_events = FALSE) {
 # Helper function to spread a redcap_data form data. It is used in ody_rc_spread
 # for both classic and long formats.
 spreader <- function(rc_data, id_var) {
+  # Recalculate whether each form repeats based on its instance types,
+  # preventing many-to-many joins when events repeat.
+  rc_data <-
+    rc_data |>
+    dplyr::mutate(
+      redcap_repeating_form = purrr::map_lgl(
+        .data$redcap_form_data,
+        ~ any(.$redcap_instance_type != "unique")
+      )
+    )
+
   has_repeating <- any(rc_data$redcap_repeating_form)
   has_unique <- any(!rc_data$redcap_repeating_form)
 
